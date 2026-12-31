@@ -28,10 +28,11 @@ h1 i{width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradie
 .views button{padding:0 14px;background:#2e2e2e;color:#fff;font-weight:600}
 .views button:first-child{border-radius:4px 0 0 4px}.views button:last-child{border-radius:0 4px 4px 0}
 .views [aria-pressed=true]{background:#fff;color:#111}
-#days{display:flex;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+#dr{display:flex;gap:8px;margin-top:8px}#dr[hidden]{display:none}
+#days{display:flex;flex:1 1 0;overflow-x:auto;scrollbar-width:none}
 #days button{flex:none;padding:0 14px;color:#ccc;font-weight:600;border-bottom:4px solid transparent}
 #days [aria-pressed=true]{color:#fff;border-color:var(--red)}
-#nowb{margin-left:auto;background:var(--red)!important;color:#fff!important;position:sticky;right:0}
+#nowb{flex:none;padding:0 14px;background:var(--red);color:#fff;font-weight:600}
 main{flex:1;overflow:auto;position:relative}
 .grid{position:relative;width:calc(var(--ch) + 1440*var(--px))}
 .axis{position:sticky;top:0;z-index:4;height:34px;background:var(--bg)}
@@ -48,7 +49,7 @@ main{flex:1;overflow:auto;position:relative}
 .p{position:absolute;top:0;bottom:2px;text-align:left;padding:8px 10px;background:var(--cell);border-right:2px solid var(--line);overflow:clip;line-height:1.2}
 .p b,.p small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p b{font-weight:600}.p small{font-size:14px;color:var(--dim);margin-top:3px}
-.p.long div{position:sticky;left:calc(var(--ch) + 10px);width:fit-content;max-width:100%}
+.p.long div{position:sticky;left:calc(var(--ch) + 10px);width:fit-content;max-width:min(100%,100vw - var(--ch) - 30px,420px)}
 .past{background:var(--past);color:var(--dim)}
 .live{background:var(--live);color:#111}.live small{color:#333}
 .no{padding:26px 16px;color:var(--dim);position:sticky;left:var(--ch);width:fit-content}
@@ -69,15 +70,16 @@ dialog::backdrop{background:#000a}
 #dh{background:var(--k);color:#111;padding:18px 20px}#dh h2{margin:0}#dh p{margin:6px 0 0;font-weight:600}
 #db{padding:16px 20px}#db p{margin:0 0 12px}
 #dx{background:var(--ink);color:var(--bg);padding:0 22px;font-weight:700;margin:0 20px 20px;border-radius:4px}
-@media(max-width:640px){:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}h1{font-size:28px}
-.nw{grid-template-columns:104px minmax(0,1fr)}.nw .n{grid-row:span 2;padding:10px 8px}.nw .x+.x{padding-top:0}#q{order:3;flex:1 1 130px}#g{order:4;flex:0 1 160px}.views{margin-left:auto}}
+@media(max-width:640px){#days button{padding:0 9px}#nowb{padding:0 10px}:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}h1{font-size:clamp(20px,6.4vw,28px);gap:8px}h1 i{width:28px;height:28px}.top{gap:8px}.views button{padding:0 10px}
+.nw{grid-template-columns:104px minmax(0,1fr)}.nw .n{grid-row:span 2;padding:10px 8px}.nw .x+.x{padding-top:0}#q{order:3;flex:1 1 calc(100% - 158px);max-width:calc(100% - 158px)}#g{order:4;flex:0 0 150px;width:150px;padding:0 6px;font-size:16px}.views{margin-left:auto}}
 header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+@media(max-width:350px){h1{font-size:18px;gap:6px}h1 i{width:22px;height:22px}.views button{padding:0 7px;font-size:15px}}
 </style></head><body>
 <header><div class="top"><h1><i role="img" aria-label="Българското знаме"></i><span>BG <b>TV</b> Guide</span></h1><input id="q" type="search" placeholder="Търси предаване" aria-label="Търси предаване">
 <select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option></select>
 <div class="views"><button id="vg" aria-pressed="true">Мрежа</button><button id="vn" aria-pressed="false">Сега</button></div></div>
-<nav id="days" aria-label="Ден"></nav></header>
+<div id="dr"><nav id="days" aria-label="Ден"></nav><button id="nowb">Към сега</button></div></header>
 <main id="m" tabindex="-1"><p class="empty">Програмата се зарежда…</p></main>
 <footer id="ft"></footer>
 <dialog id="d" aria-labelledby="dt"><div id="dh"><h2 id="dt"></h2><p id="ds"></p></div><div id="db"></div><button id="dx">Затвори</button></dialog>
@@ -135,10 +137,11 @@ function results(q){
 function draw(keep){
   const m=$('m'),x=m.scrollLeft,y=m.scrollTop,q=$('q').value.trim();
   $('vg').setAttribute('aria-pressed',view=='grid');$('vn').setAttribute('aria-pressed',view=='now');
-  $('days').hidden=view!='grid'||!!q;$('days').style.display=$('days').hidden?'none':'';
+  $('dr').hidden=view!='grid'||!!q;
   const last=Math.max(0,...C.map(c=>c.programmes.at(-1)?.[1]||0));let b='';
   for(let i=-1;i<8;i++){const s=dayStart(i);if(s<last&&C.some(c=>c.programmes.some(p=>p[1]>s&&p[0]<s+DAY)))b+=`<button data-d="${i}" aria-pressed="${i==day}">${i==0?'Днес':i==1?'Утре':i==-1?'Вчера':fs.format(s*6e4)}</button>`}
-  $('days').innerHTML=b+'<button id="nowb">Към сега</button>';
+  const ds=$('days'),dx=ds.scrollLeft;ds.innerHTML=b;ds.scrollLeft=dx;
+  const sel=ds.querySelector('[aria-pressed=true]');if(sel){const l=sel.offsetLeft-ds.offsetLeft,w=sel.offsetWidth;if(l<ds.scrollLeft)ds.scrollLeft=l;else if(l+w>ds.scrollLeft+ds.clientWidth)ds.scrollLeft=l+w-ds.clientWidth}
   if(q)results(q);else if(!chans().length)m.innerHTML='<p class="empty">Още нямате любими канали. Изберете друга група и натиснете звездата до канала.</p>';else if(view=='now')nowView();else{grid();if(keep){m.scrollLeft=x||0;if(!x)jump()}else jump()}
   m.scrollTop=keep?y:0;
 }
