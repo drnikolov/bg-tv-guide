@@ -67,7 +67,8 @@ main{flex:1;overflow:auto;position:relative}
 .hit{border-bottom:2px solid var(--cell)}
 h2{font:800 32px/1.05 "Sofia Sans Condensed",sans-serif;margin:22px 0 10px}
 .empty{max-width:60ch;margin:12vh auto;padding:0 16px}
-footer{padding:4px 16px;font-size:13px;color:var(--dim);border-top:2px solid var(--cell)}
+#cof{flex:none;padding:6px 0 6px 12px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}#cof[hidden]{display:none}
+footer{display:flex;align-items:center;justify-content:space-between;padding:0 16px;min-height:32px;font-size:13px;color:var(--dim);border-top:2px solid var(--cell)}
 dialog{border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:80vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
 #dh{background:var(--k);color:#111;padding:18px 20px}#dh h2{margin:0}#dh p{margin:6px 0 0;font-weight:600}
@@ -91,7 +92,7 @@ footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 <select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option><option value="rem">Моите напомняния</option></select>
 <div id="dr"><nav id="days" aria-label="Ден"></nav><button id="nowb">Към сега</button></div></header>
 <main id="m" tabindex="-1"><p class="empty">Програмата се зарежда…</p></main>
-<footer id="ft"></footer>
+<footer><span id="ft"></span><a id="cof" target="_blank" rel="noopener noreferrer" hidden>☕ Почерпи кафе</a></footer>
 <div id="ts"></div>
 <dialog id="d" aria-labelledby="dt"><div id="dh"><h2 id="dt"></h2><p id="ds"></p></div><div id="db"></div><button id="dx">Затвори</button></dialog>
 <script>{
@@ -143,7 +144,7 @@ const notify=async(t,b,tag)=>{try{if(Notification.permission=='granted')(await n
 // Истински известия: адресът на сървъра е в push.json; ако е празен, напомня само отвореното приложение.
 const IOS=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
 let pushUrl=null,pushT=0;
-const pushCfg=fetch('push.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{pushUrl=/^https:\/\//.test(j.url)?j.url.replace(/\/+$/,''):''}).catch(()=>{});
+const pushCfg=fetch('push.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{if(/^https:\/\//.test(j.coffee||'')){$('cof').href=j.coffee;$('cof').hidden=false}pushUrl=/^https:\/\//.test(j.url)?j.url.replace(/\/+$/,''):''}).catch(()=>{});
 const raw=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function pushSync(){
   await pushCfg;if(!pushUrl||!('PushManager' in window)||Notification.permission!='granted')return false;
