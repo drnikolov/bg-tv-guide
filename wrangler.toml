@@ -7,7 +7,7 @@ compatibility_date = "2026-01-01"
 ALLOWED_ORIGIN = "https://drnikolov.github.io"
 
 [[durable_objects.bindings]]
-name = "bg-tv-guide"
+name = "REMINDERS"
 class_name = "Reminders"
 
 [[migrations]]
