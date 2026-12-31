@@ -17,13 +17,15 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 :focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 header{background:#111;color:#fff;padding:10px 16px 0}
-.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top{display:flex;gap:8px;align-items:center;margin-top:10px}.top[hidden]{display:none}
+#sb{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 14px;background:#2e2e2e;color:#fff;font-weight:600;border-radius:4px}
+#sx{flex:none;padding:0 12px;color:#fff;font-weight:600}
 h1{font:800 32px/1 "Sofia Sans Condensed",sans-serif;margin:0;flex:none}
 h1{display:flex;align-items:center;gap:10px}h1 b{color:#ffe14a;font-weight:inherit}
 h1 i{width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradient(#fff 33.3%,#00966e 33.3% 66.6%,#d62612 66.6%)}
 #q{flex:1 1 170px;height:44px;border:0;border-radius:4px;background:#2e2e2e;color:#fff;padding:0 14px;font-size:16px}
 #q::placeholder{color:#bbb}
-#g{height:44px;border:0;border-radius:4px;background:#2e2e2e;color:#fff;padding:0 10px;font-size:16px;font-weight:600}
+#g{display:block;width:100%;max-width:420px;margin-top:8px;height:44px;border:0;border-radius:4px;background:#2e2e2e;color:#fff;padding:0 10px;font-size:16px;font-weight:600}
 .views{display:flex;flex:none}
 .views button{padding:0 14px;background:#2e2e2e;color:#fff;font-weight:600}
 .views button:first-child{border-radius:4px 0 0 4px}.views button:last-child{border-radius:0 4px 4px 0}
@@ -70,15 +72,16 @@ dialog::backdrop{background:#000a}
 #dh{background:var(--k);color:#111;padding:18px 20px}#dh h2{margin:0}#dh p{margin:6px 0 0;font-weight:600}
 #db{padding:16px 20px}#db p{margin:0 0 12px}
 #dx{background:var(--ink);color:var(--bg);padding:0 22px;font-weight:700;margin:0 20px 20px;border-radius:4px}
-@media(max-width:640px){#days button{padding:0 9px}#nowb{padding:0 10px}:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}h1{font-size:clamp(20px,6.4vw,28px);gap:8px}h1 i{width:28px;height:28px}.top{gap:8px}.views button{padding:0 10px}
-.nw{grid-template-columns:104px minmax(0,1fr)}.nw .n{grid-row:span 2;padding:10px 8px}.nw .x+.x{padding-top:0}#q{order:3;flex:1 1 calc(100% - 158px);max-width:calc(100% - 158px)}#g{order:4;flex:0 0 150px;width:150px;padding:0 6px;font-size:16px}.views{margin-left:auto}}
+@media(max-width:640px){#days button{padding:0 9px}#nowb{padding:0 10px}:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}#g{max-width:none}
+.nw{grid-template-columns:104px minmax(0,1fr)}.nw .n{grid-row:span 2;padding:10px 8px}.nw .x+.x{padding-top:0}}
 header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
-@media(max-width:350px){h1{font-size:18px;gap:6px}h1 i{width:22px;height:22px}.views button{padding:0 7px;font-size:15px}}
 </style></head><body>
-<header><div class="top"><h1><i role="img" aria-label="Българското знаме"></i><span>BG <b>TV</b> Guide</span></h1><input id="q" type="search" placeholder="Търси предаване" aria-label="Търси предаване">
+<header><h1><i role="img" aria-label="Българското знаме"></i><span>BG <b>TV</b> Guide</span></h1>
+<div class="top" id="bar"><div class="views"><button id="vg" aria-pressed="true">Мрежа</button><button id="vn" aria-pressed="false">Сега</button></div>
+<button id="sb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Търсене</button></div>
+<div class="top" id="sr" hidden><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Търсене на предаване"><button id="sx">Затвори</button></div>
 <select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option></select>
-<div class="views"><button id="vg" aria-pressed="true">Мрежа</button><button id="vn" aria-pressed="false">Сега</button></div></div>
 <div id="dr"><nav id="days" aria-label="Ден"></nav><button id="nowb">Към сега</button></div></header>
 <main id="m" tabindex="-1"><p class="empty">Програмата се зарежда…</p></main>
 <footer id="ft"></footer>
@@ -150,6 +153,8 @@ document.addEventListener('error',e=>{if(e.target.className=='lg')e.target.remov
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(e.target==$('d'))return $('d').close();if(!b)return;const z=b.dataset;
   if(b.id=='dx')$('d').close();
+  else if(b.id=='sb')find(true);
+  else if(b.id=='sx'){find(false);draw()}
   else if(b.id=='vg'||b.id=='vn'){view=b.id=='vg'?'grid':'now';$('q').value='';draw()}
   else if(b.id=='nowb'){day=0;draw()}
   else if(z.d!=null){day=+z.d;draw()}
@@ -160,8 +165,10 @@ document.addEventListener('click',e=>{
     show(c.k,c.name,fd.format(s*6e4),ps.map(p=>`<button class="hit ${p[1]<=n?'past':p[0]<=n?'live':''}" ${ref(c,p)}><b>${T(p[0])}</b> ${esc(p[2])}</button>`).join('')||'<p>Няма публикувана програма за този ден.</p>');
     $('db').querySelector('.live')?.scrollIntoView({block:'center'})}
 });
+const find=on=>{$('bar').hidden=on;$('sr').hidden=!on;if(on)$('q').focus();else $('q').value=''};
 $('q').addEventListener('input',()=>draw());
-$('g').addEventListener('change',()=>{grp=$('g').value;$('q').value='';try{localStorage.setItem('grp',grp)}catch{}draw(true);$('m').scrollTop=0});
+$('q').addEventListener('keydown',e=>{if(e.key=='Escape'){find(false);draw()}else if(e.key=='Enter')$('q').blur()});
+$('g').addEventListener('change',()=>{grp=$('g').value;find(false);try{localStorage.setItem('grp',grp)}catch{}draw(true);$('m').scrollTop=0});
 setInterval(()=>{if(C.length&&!$('d').open&&!$('q').value)draw(true)},6e4);
 let got=0;
 const load=()=>fetch('schedule.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
