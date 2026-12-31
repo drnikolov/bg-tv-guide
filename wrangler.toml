@@ -5,6 +5,10 @@ compatibility_date = "2026-01-01"
 [vars]
 # адресът на приложението, например "https://потребител.github.io"; "*" допуска всички
 ALLOWED_ORIGIN = "https://drnikolov.github.io"
+SITE = "https://drnikolov.github.io/bg-tv-guide"
+ANDROID_PACKAGE = "com.bgtvguide.app"
+# SHA-256 отпечатъци на ключовете за подпис, разделени със запетая
+ANDROID_CERTS = "B1:67:40:94:0F:37:C8:5B:8C:BC:CF:A0:8A:54:39:37:6D:91:13:24:5E:DC:4F:83:E9:0D:4C:2F:78:C5:CB:2D"
 
 [[durable_objects.bindings]]
 name = "REMINDERS"

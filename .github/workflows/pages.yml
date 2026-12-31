@@ -27,6 +27,8 @@ jobs:
             sleep 60
           done
           exit 1
+      - name: Вариант за Google Play
+        run: python3 play.py site
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

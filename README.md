@@ -25,6 +25,10 @@ Settings → Pages → Source: **GitHub Actions**. След това Actions →
 
 Докато `url` е празен, приложението напомня само когато е отворено. На iPhone известията работят само след добавяне към началния екран (iOS 16.4 или по-нова). Проверка: `cd push && npm test`.
 
+## Google Play
+
+`play.py` прави `site/play/`: вариант без лога, без описания и без бутон за дарения. Подава се от сървъра на `/play/`. Android приложението е в `android/` (Trusted Web Activity) и се прави с `gradle :app:bundleRelease`; ключът за подпис се подава през `UPLOAD_KEYSTORE` и `UPLOAD_PASSWORD` и не е в хранилището. Отпечатъците на ключовете (и този от Play App Signing) са в `ANDROID_CERTS` в `wrangler.toml`.
+
 ## Местно
 
     python3 update.py --out site/schedule.json

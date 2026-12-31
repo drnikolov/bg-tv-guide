@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BG TV Guide</string>
+    <color name="dark">#111111</color>
+    <style name="Launch" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/dark</item></style>
+</resources>

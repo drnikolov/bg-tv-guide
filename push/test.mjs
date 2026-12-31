@@ -10,7 +10,8 @@ const mf = new Miniflare(convertV4MiniflareOptions({
   modules: [{ type: 'ESModule', path: 'src/index.js', contents: fs.readFileSync('src/index.js', 'utf8') }, { type: 'ESModule', path: 'src/webpush.js', contents: fs.readFileSync('src/webpush.js', 'utf8') }],
   modulesRoot: '.', compatibilityDate: '2026-01-01',
   durableObjects: { REMINDERS: { className: 'Reminders', useSQLite: true } },
-  outboundService: async r => { const e = { url: r.url, h: r.headers, body: Buffer.from(await r.arrayBuffer()) }; got.push(e); return new Response(null, { status: answer(e) }); },
+  bindings: { SITE: 'https://sait.test/app', ANDROID_PACKAGE: 'a.b', ANDROID_CERTS: 'AA:BB, CC:DD' },
+  outboundService: async r => { if (r.url.startsWith('https://sait.test')) return new Response(r.url, { status: r.url.endsWith('nyama') ? 404 : 200, headers: { 'Content-Type': 'text/html' } }); const e = { url: r.url, h: r.headers, body: Buffer.from(await r.arrayBuffer()) }; got.push(e); return new Response(null, { status: answer(e) }); },
 }));
 const wait = async (f, ms = 8000) => { const t = Date.now(); while (!f()) { if (Date.now() - t > ms) throw Error('изтече времето'); await new Promise(r => setTimeout(r, 50)); } };
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -65,5 +66,10 @@ try {
   assert.deepEqual(await put(p, [item(now - 5)]), [200, { saved: 0 }]);
   ok('грешни и чужди адреси се отказват');
   const o = await mf.dispatchFetch('http://x/reminders', { method: 'OPTIONS' }); assert.equal(o.status, 204); assert.equal(o.headers.get('access-control-allow-methods'), 'GET, PUT, OPTIONS');
+  const g = async (u, o) => { const r = await mf.dispatchFetch('http://x' + u, o); return [r.status, await r.text()]; };
+  assert.deepEqual(await g('/play/'), [200, 'https://sait.test/app/play/']); assert.equal((await g('/play/nyama'))[0], 404);
+  assert.equal((await g('/play/../README.md'))[0], 404); assert.equal((await g('/play', { redirect: 'manual' }))[0], 301);
+  const al = JSON.parse((await g('/.well-known/assetlinks.json'))[1]); assert.deepEqual(al[0].target, { namespace: 'android_app', package_name: 'a.b', sha256_cert_fingerprints: ['AA:BB', 'CC:DD'] });
+  ok('вариантът за Google Play се подава');
   console.log('Всички проверки минаха');
 } finally { await mf.dispose(); }

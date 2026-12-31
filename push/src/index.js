@@ -18,6 +18,16 @@ export default {
     const reply = (o, status = 200) => Response.json(o, { status, headers: cors });
     const path = new URL(req.url).pathname;
     if (req.method == 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    // вариантът за Google Play: същият адрес за приложението, сървъра и доказателството за собственост
+    if (req.method == 'GET' && path == '/.well-known/assetlinks.json') {
+      const certs = (env.ANDROID_CERTS || '').split(',').map(s => s.trim()).filter(Boolean);
+      return Response.json(certs.length ? [{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: env.ANDROID_PACKAGE, sha256_cert_fingerprints: certs } }] : []);
+    }
+    if (req.method == 'GET' && path == '/play') return Response.redirect(new URL('/play/', req.url).href, 301);
+    if (req.method == 'GET' && /^\/play\/[\w./-]*$/.test(path)) {
+      const r = await fetch(env.SITE + path);
+      return new Response(r.body, { status: r.status, headers: { 'Content-Type': r.headers.get('Content-Type') || 'application/octet-stream', 'Cache-Control': 'max-age=300' } });
+    }
     const box = env.REMINDERS.get(env.REMINDERS.idFromName('main'));
     if (req.method == 'GET' && path == '/') return reply({ ok: true, name: 'BG TV Guide' });
     if (req.method == 'GET' && path == '/key') return reply({ key: await box.publicKey() });

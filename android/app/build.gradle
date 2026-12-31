@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+def host = 'bg-tv-guide.bgtvguide.workers.dev'
+android {
+    namespace 'com.bgtvguide.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.bgtvguide.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        manifestPlaceholders = [hostName: host]
+        resValue 'string', 'launchUrl', "https://$host/play/"
+        resValue 'string', 'assetStatements', "[{\\\"relation\\\":[\\\"delegate_permission/common.handle_all_urls\\\"],\\\"target\\\":{\\\"namespace\\\":\\\"web\\\",\\\"site\\\":\\\"https://$host\\\"}}]"
+    }
+    // ключът за подпис не е в хранилището: пътят и паролата идват от средата
+    if (System.getenv('UPLOAD_KEYSTORE')) {
+        signingConfigs { upload {
+            storeFile file(System.getenv('UPLOAD_KEYSTORE')); storePassword System.getenv('UPLOAD_PASSWORD')
+            keyAlias 'upload'; keyPassword System.getenv('UPLOAD_PASSWORD')
+        } }
+        buildTypes { release { signingConfig signingConfigs.upload } }
+    }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4' }
