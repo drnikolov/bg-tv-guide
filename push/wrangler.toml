@@ -1,0 +1,15 @@
+name = "bg-tv-guide-push"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# адресът на приложението, например "https://потребител.github.io"; "*" допуска всички
+ALLOWED_ORIGIN = "*"
+
+[[durable_objects.bindings]]
+name = "REMINDERS"
+class_name = "Reminders"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Reminders"]

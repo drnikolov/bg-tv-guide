@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--dim:light-dark(#5a5a5a,#b0b0b0);--cell:light-dark(#efefef,#242424);--past:light-dark(#f8f8f8,#191919);--line:light-dark(#fff,#111);--live:light-dark(#ffe14a,#ffe14a);--red:#d9102f;--ch:224px;--row:76px;--px:4px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Sofia Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
@@ -35,7 +35,7 @@ h1 i{width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradie
 #days{display:flex;flex:1 1 0;overflow-x:auto;scrollbar-width:none}
 #days button{flex:none;padding:0 14px;color:#ccc;font-weight:600;border-bottom:4px solid transparent}
 #days [aria-pressed=true]{color:#fff;border-color:var(--red)}
-#nowb{flex:none;padding:0 18px;border-radius:4px;font-size:16px;background:var(--red);color:#fff;font-weight:600}
+#nowb{flex:none;align-self:center;min-height:36px;padding:0 9px;border-radius:4px;font-size:14px;white-space:nowrap;background:var(--red);color:#fff;font-weight:600}
 main{flex:1;overflow:auto;position:relative}
 .grid{position:relative;width:calc(var(--ch) + 1440*var(--px))}
 .axis{position:sticky;top:0;z-index:4;height:34px;background:var(--bg)}
@@ -67,13 +67,13 @@ main{flex:1;overflow:auto;position:relative}
 .hit{border-bottom:2px solid var(--cell)}
 h2{font:800 32px/1.05 "Sofia Sans Condensed",sans-serif;margin:22px 0 10px}
 .empty{max-width:60ch;margin:12vh auto;padding:0 16px}
-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 16px;font-size:13px;color:var(--dim);border-top:2px solid var(--cell)}
+footer{padding:4px 16px;font-size:13px;color:var(--dim);border-top:2px solid var(--cell)}
 dialog{border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:80vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
 #dh{background:var(--k);color:#111;padding:18px 20px}#dh h2{margin:0}#dh p{margin:6px 0 0;font-weight:600}
 #db{padding:16px 20px}#db p{margin:0 0 12px}
 #dx{background:var(--ink);color:var(--bg);padding:0 22px;font-weight:700;margin:0 20px 20px;border-radius:4px}
-@media(max-width:640px){#days button{padding:0 9px}:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}#g{max-width:none}
+@media(max-width:640px){#days button{padding:0 8px}#dr{gap:6px}:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}#g{max-width:none}
 .nw{grid-template-columns:104px minmax(0,1fr)}.nw .n{grid-row:span 2;padding:10px 8px}.nw .x+.x{padding-top:0}}
 header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
@@ -89,9 +89,9 @@ footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 <button id="sb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Търсене</button></div>
 <div class="top" id="sr" hidden><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Търсене на предаване"><button id="sx">Затвори</button></div>
 <select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option><option value="rem">Моите напомняния</option></select>
-<div id="dr"><nav id="days" aria-label="Ден"></nav></div></header>
+<div id="dr"><nav id="days" aria-label="Ден"></nav><button id="nowb">Към сега</button></div></header>
 <main id="m" tabindex="-1"><p class="empty">Програмата се зарежда…</p></main>
-<footer><span id="ft"></span><button id="nowb">Към сега</button></footer>
+<footer id="ft"></footer>
 <div id="ts"></div>
 <dialog id="d" aria-labelledby="dt"><div id="dh"><h2 id="dt"></h2><p id="ds"></p></div><div id="db"></div><button id="dx">Затвори</button></dialog>
 <script>{
@@ -140,13 +140,38 @@ function nowView(){
     (q?`<button class="x" ${ref(c,q)}><small>След това, ${T(q[0])}</small><b>${esc(q[2])}</b></button>`:'<div class="x"></div>')+'</div>'}).join('')+'</div>';
 }
 const notify=async(t,b,tag)=>{try{if(Notification.permission=='granted')(await navigator.serviceWorker.ready).showNotification(t,{body:b,tag,icon:'icons/192.png',badge:'icons/192.png',lang:'bg'})}catch{}};
-const askNotify=async()=>{try{if(Notification.permission=='default')await Notification.requestPermission();return Notification.permission}catch{return ''}};
+// Истински известия: адресът на сървъра е в push.json; ако е празен, напомня само отвореното приложение.
+const IOS=/iPhone|iPad/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+let pushUrl=null,pushT=0;
+const pushCfg=fetch('push.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{pushUrl=/^https:\/\//.test(j.url)?j.url.replace(/\/+$/,''):''}).catch(()=>{});
+const raw=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function pushSync(){
+  await pushCfg;if(!pushUrl||!('PushManager' in window)||Notification.permission!='granted')return false;
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  const items=rem.filter(r=>r.s>now()).map(r=>({c:r.c,s:r.s,t:r.t.slice(0,150),n:C.find(c=>c.id==r.c)?.name||''}));
+  if(!sub&&!items.length)return true;
+  if(items.length){
+    const k=await fetch(pushUrl+'/key').then(r=>{if(!r.ok)throw 0;return r.json()}),key=raw(k.key),old=sub?.options?.applicationServerKey;
+    if(old&&new Uint8Array(old).join()!=key.join()){await sub.unsubscribe();sub=null}
+    sub=sub||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+  }
+  const x=await fetch(pushUrl+'/reminders',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON(),items})});
+  if(!x.ok)throw 0;return true;
+}
+const pushSoon=()=>{clearTimeout(pushT);pushT=setTimeout(()=>pushSync().catch(()=>{}),600)};
+const askNotify=async()=>{
+  if(!('Notification' in window))return IOS?'home':'';
+  try{if(Notification.permission=='default')await Notification.requestPermission()}catch{}
+  if(Notification.permission!='granted')return Notification.permission;
+  await pushCfg;if(!pushUrl)return '';
+  try{return await pushSync()?'ok':''}catch{return 'offline'}
+};
 
 // ---- напомняния 15 минути преди начало ----
 const LEAD=15,BELL='<svg class="bell" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 0 0-2 2v.6A6.5 6.5 0 0 0 5.500 11v4.500L3.500 18v1h17v-1l-2-2.500V11A6.500 6.500 0 0 0 14 4.600V4a2 2 0 0 0-2-2zM9.500 20.500a2.500 2.500 0 0 0 5 0z"/></svg>';
 let rem=[],dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 try{rem=JSON.parse(localStorage.getItem('rem'))||[]}catch{}
-const keep=()=>{try{localStorage.setItem('rem',JSON.stringify(rem))}catch{}};
+const keep=()=>{try{localStorage.setItem('rem',JSON.stringify(rem))}catch{}pushSoon()};
 const remOf=(c,p)=>rem.find(r=>r.c==c.id&&r.s==p[0]);
 // след нова програма: ако предаването е преместено до 2 часа, напомнянето го следва
 function sync(){
@@ -216,7 +241,7 @@ document.addEventListener('click',e=>{
   else if(z.k){const c=C[z.c],p=c.programmes[z.p];Promise.resolve(dl('bg-tv-guide.ics',ics(c,p))).catch(()=>{})}
   else if(z.r){const c=C[z.c],p=c.programmes[z.p],on=remOf(c,p);
     if(on)rem=rem.filter(r=>r!=on);else{rem.push({c:c.id,s:p[0],e:p[1],t:p[2],f:0});
-      askNotify().then(s=>{if(s=='denied')toast('Известията са изключени','Разрешете ги за BG TV Guide от настройките на телефона.',1)})}
+      askNotify().then(s=>{const m={denied:['Известията са изключени','Разрешете ги за BG TV Guide от настройките на телефона.'],home:['Добавете приложението към началния екран','На iPhone известията идват само оттам: Споделяне → Към начален екран.'],offline:['Напомнянето е запазено','Няма връзка със сървъра за известия. Отворете приложението отново, когато имате интернет.']}[s];if(m)toast(...m,1)})}
     keep();b.closest('.ra').outerHTML=remBtns(c,p);draw(true)}
   else if(z.p){const c=C[z.c],p=c.programmes[z.p];if($('d').open)$('d').close();
     show(c.k,p[2],`${c.name}, ${fd.format(p[0]*6e4)}, ${T(p[0])}–${T(p[1])}`,`<p>${p[3]?esc(p[3]):'Няма описание за това предаване.'}</p><p>Времетраене: ${p[1]-p[0]} мин</p>${remBtns(c,p)}`)}

@@ -1,8 +1,8 @@
 // Програмата: първо от мрежата, при липса на интернет – последно запазената.
-const N='tv-3';
+const N='tv-4';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(N);
-  await c.addAll(['./','schedule.json','manifest.webmanifest','icons/192.png']);
+  await c.addAll(['./','schedule.json','push.json','manifest.webmanifest','icons/192.png']);
   const j=await(await c.match('schedule.json')).json();
   await Promise.allSettled(j.channels.map(x=>c.add(`logos/${x.id}.png`)));
   await self.skipWaiting();
@@ -27,3 +27,8 @@ self.addEventListener('fetch',e=>{
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{
   const w=(await clients.matchAll({type:'window',includeUncontrolled:true}))[0];return w?w.focus():clients.openWindow('./');
 })())});
+self.addEventListener('push',e=>{
+  let d={};try{d=e.data.json()}catch{}
+  const at=d.s?new Intl.DateTimeFormat('bg-BG',{timeZone:'Europe/Sofia',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d.s*6e4):'',m=d.s?Math.ceil(d.s-Date.now()/6e4):0;
+  e.waitUntil(self.registration.showNotification(d.t||'BG TV Guide',{body:d.s?`${d.c}, ${at}, ${m>0?`започва след ${m} мин`:'вече започна'}`:'Предстои избрано предаване',tag:d.tag||'tv',icon:'icons/192.png',badge:'icons/192.png',lang:'bg'}));
+});
