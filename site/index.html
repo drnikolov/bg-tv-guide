@@ -88,7 +88,7 @@ footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 <footer id="ft"></footer>
 <dialog id="d" aria-labelledby="dt"><div id="dh"><h2 id="dt"></h2><p id="ds"></p></div><div id="db"></div><button id="dx">Затвори</button></dialog>
 <script>{
-const $=i=>document.getElementById(i),TZ='Europe/Sofia',DAY=1440,START=5;
+const $=i=>document.getElementById(i),TZ='Europe/Sofia',DAY=1440;
 const K=['#f4f4f4','#ffab5e','#58d6e6','#6fdc7c','#f58be0','#ff7d6b','#8db4ff','#ffab5e','#58d6e6'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const now=()=>Date.now()/6e4;
@@ -99,8 +99,8 @@ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'n
 const wall=m=>{const o={};for(const x of parts.formatToParts(m*6e4))o[x.type]=+x.value;return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)/6e4};
 const toEpoch=w=>{let e=w-(wall(w)-w);return w-(wall(e)-e)};
 const T=m=>ft.format(m*6e4);
-// ТВ денят тече от 05:00 до 05:00 софийско време
-const dayStart=n=>toEpoch(Math.floor((wall(now())-START*60)/DAY)*DAY+n*DAY+START*60);
+// денят тече от 00:00 до 24:00 софийско време
+const dayStart=n=>toEpoch(Math.floor(wall(now())/DAY)*DAY+n*DAY);
 let C=[],day=0,view='grid',fav=[],upd=0,grp='all';
 try{fav=JSON.parse(localStorage.getItem('fav'))||[];grp=localStorage.getItem('grp')||'all'}catch{}
 $('g').value=grp;if($('g').selectedIndex<0)$('g').value=grp='all';
@@ -123,7 +123,7 @@ function grid(){
   line();
 }
 function line(){const l=$('line');if(!l)return;const x=now()-dayStart(day);l.hidden=x<0||x>DAY;l.style.left=`calc(var(--ch) + ${x}*var(--px))`}
-function jump(){const x=now()-dayStart(day);$('m').scrollLeft=x>=0&&x<=DAY?Math.max(0,(x-25)*px()):(20-START)*60*px()-20}
+function jump(){const x=now()-dayStart(day);$('m').scrollLeft=x>=0&&x<=DAY?Math.max(0,(x-25)*px()):0}
 function nowView(){
   const n=now();
   $('m').innerHTML='<div class="list">'+chans().map(c=>{
@@ -158,7 +158,7 @@ document.addEventListener('click',e=>{
   else if(b.id=='sx'){find(false);draw()}
   else if(b.id=='vg'||b.id=='vn'){view=b.id=='vg'?'grid':'now';$('q').value='';draw()}
   else if(b.id=='nowb'){day=0;draw()}
-  else if(z.d!=null){day=+z.d;draw()}
+  else if(z.d!=null){const y=$('m').scrollTop;day=+z.d;draw();$('m').scrollTop=y}
   else if(z.f){fav=fav.includes(z.f)?fav.filter(f=>f!=z.f):[...fav,z.f];try{localStorage.setItem('fav',JSON.stringify(fav))}catch{}draw(true)}
   else if(z.p){const c=C[z.c],p=c.programmes[z.p];if($('d').open)$('d').close();
     show(c.k,p[2],`${c.name}, ${fd.format(p[0]*6e4)}, ${T(p[0])}–${T(p[1])}`,`<p>${p[3]?esc(p[3]):'Няма описание за това предаване.'}</p><p>Времетраене: ${p[1]-p[0]} мин</p>`)}
