@@ -1,5 +1,5 @@
 // Програмата: първо от мрежата, при липса на интернет – последно запазената.
-const N='tv-1';
+const N='tv-2';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(N);
   await c.addAll(['./','schedule.json','manifest.webmanifest','icons/192.png']);
