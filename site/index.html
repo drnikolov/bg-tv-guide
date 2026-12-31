@@ -19,6 +19,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 header{background:#111;color:#fff;padding:10px 16px 0}
 .top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 h1{font:800 32px/1 "Sofia Sans Condensed",sans-serif;margin:0;flex:none}
+h1{display:flex;align-items:center;gap:10px}h1 b{color:#ffe14a;font-weight:inherit}
+h1 i{width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradient(#fff 33.3%,#00966e 33.3% 66.6%,#d62612 66.6%)}
 #q{flex:1 1 170px;height:44px;border:0;border-radius:4px;background:#2e2e2e;color:#fff;padding:0 14px;font-size:16px}
 #q::placeholder{color:#bbb}
 #g{height:44px;border:0;border-radius:4px;background:#2e2e2e;color:#fff;padding:0 10px;font-size:16px;font-weight:600}
@@ -72,7 +74,7 @@ dialog::backdrop{background:#000a}
 header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
 </style></head><body>
-<header><div class="top"><h1>BG TV Guide</h1><input id="q" type="search" placeholder="Търси предаване" aria-label="Търси предаване">
+<header><div class="top"><h1><i role="img" aria-label="Българското знаме"></i><span>BG <b>TV</b> Guide</span></h1><input id="q" type="search" placeholder="Търси предаване" aria-label="Търси предаване">
 <select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option></select>
 <div class="views"><button id="vg" aria-pressed="true">Мрежа</button><button id="vn" aria-pressed="false">Сега</button></div></div>
 <nav id="days" aria-label="Ден"></nav></header>
