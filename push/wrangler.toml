@@ -4,7 +4,7 @@ compatibility_date = "2026-01-01"
 
 [vars]
 # адресът на приложението, например "https://потребител.github.io"; "*" допуска всички
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://drnikolov.github.io"
 
 [[durable_objects.bindings]]
 name = "REMINDERS"
