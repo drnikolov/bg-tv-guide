@@ -175,8 +175,7 @@ let got=0;
 const load=()=>fetch('schedule.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   const first=!C.length;got=Date.now();if(!first&&j.updated==upd)return;
   C=j.channels.map((c,i)=>({...c,k:K[i%K.length]}));upd=j.updated;
-  const src=[...new Set(C.flatMap(c=>c.source))].join(', ');
-  $('ft').textContent=`Обновено ${fd.format(upd*6e4)}, ${T(upd)}. Източник: ${src}. Часовете са българско време.`;
+  $('ft').textContent=`Обновено: ${new Intl.DateTimeFormat('bg-BG',{timeZone:TZ,day:'numeric',month:'long'}).format(upd*6e4)}, ${T(upd)}`;
   if(first)draw();else if(!$('d').open)draw(true);
 }).catch(()=>{if(!C.length)$('m').innerHTML='<p class="empty">Програмата не можа да се зареди. Проверете интернет връзката и отворете приложението отново.</p>'});
 load();
