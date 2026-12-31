@@ -19,9 +19,9 @@ Settings → Pages → Source: **GitHub Actions**. След това Actions →
 
 `push/` е малък сървър за Cloudflare Workers (безплатният план стига). Пази само избраните напомняния и адреса за известия на телефона и ги изтрива след началото на предаването. Ключовете си създава сам.
 
-1. `cd push && npm install && npx wrangler deploy` (или бутонът „Deploy to Cloudflare“ с папката `push`).
-2. Полученият адрес се записва в `site/push.json`: `{"url":"https://bg-tv-guide-push.….workers.dev"}`.
-3. По желание `ALLOWED_ORIGIN` в `push/wrangler.toml` се сменя с адреса на приложението.
+1. Хранилището се свързва в Cloudflare (Workers & Pages) с команда за качване `npx wrangler deploy`; настройките са в `wrangler.toml`.
+2. Полученият адрес се записва в `site/push.json`: `{"url":"https://bg-tv-guide.….workers.dev"}`.
+3. По желание `ALLOWED_ORIGIN` в `wrangler.toml` се сменя с адреса на приложението.
 
 Докато `url` е празен, приложението напомня само когато е отворено. На iPhone известията работят само след добавяне към началния екран (iOS 16.4 или по-нова). Проверка: `cd push && npm test`.
 

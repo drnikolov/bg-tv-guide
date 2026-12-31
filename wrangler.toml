@@ -1,5 +1,5 @@
-name = "bg-tv-guide-push"
-main = "src/index.js"
+name = "bg-tv-guide"
+main = "push/src/index.js"
 compatibility_date = "2026-01-01"
 
 [vars]
@@ -7,7 +7,7 @@ compatibility_date = "2026-01-01"
 ALLOWED_ORIGIN = "https://drnikolov.github.io"
 
 [[durable_objects.bindings]]
-name = "REMINDERS"
+name = "bg-tv-guide"
 class_name = "Reminders"
 
 [[migrations]]
