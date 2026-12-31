@@ -35,7 +35,7 @@ h1 i{width:32px;height:32px;border-radius:50%;flex:none;background:linear-gradie
 #days{display:flex;flex:1 1 0;overflow-x:auto;scrollbar-width:none}
 #days button{flex:none;padding:0 14px;color:#ccc;font-weight:600;border-bottom:4px solid transparent}
 #days [aria-pressed=true]{color:#fff;border-color:var(--red)}
-#nowb{flex:none;padding:0 14px;background:var(--red);color:#fff;font-weight:600}
+#nowb{flex:none;padding:0 18px;border-radius:4px;font-size:16px;background:var(--red);color:#fff;font-weight:600}
 main{flex:1;overflow:auto;position:relative}
 .grid{position:relative;width:calc(var(--ch) + 1440*var(--px))}
 .axis{position:sticky;top:0;z-index:4;height:34px;background:var(--bg)}
@@ -67,25 +67,32 @@ main{flex:1;overflow:auto;position:relative}
 .hit{border-bottom:2px solid var(--cell)}
 h2{font:800 32px/1.05 "Sofia Sans Condensed",sans-serif;margin:22px 0 10px}
 .empty{max-width:60ch;margin:12vh auto;padding:0 16px}
-footer{padding:6px 16px;font-size:13px;color:var(--dim);border-top:2px solid var(--cell)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 16px;font-size:13px;color:var(--dim);border-top:2px solid var(--cell)}
 dialog{border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:80vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#000a}
 #dh{background:var(--k);color:#111;padding:18px 20px}#dh h2{margin:0}#dh p{margin:6px 0 0;font-weight:600}
 #db{padding:16px 20px}#db p{margin:0 0 12px}
 #dx{background:var(--ink);color:var(--bg);padding:0 22px;font-weight:700;margin:0 20px 20px;border-radius:4px}
-@media(max-width:640px){#days button{padding:0 9px}#nowb{padding:0 10px}:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}#g{max-width:none}
+@media(max-width:640px){#days button{padding:0 9px}:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}#g{max-width:none}
 .nw{grid-template-columns:104px minmax(0,1fr)}.nw .n{grid-row:span 2;padding:10px 8px}.nw .x+.x{padding-top:0}}
 header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.bell{flex:none}.p .bell{vertical-align:-3px;margin-right:4px;width:16px;height:16px;color:var(--red)}
+.ra{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.ra p{margin:0}.rb{display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:4px;background:#ffe14a;color:#111;font-weight:700}
+.rb.on,.rb.cal{background:var(--cell);color:var(--ink)}
+.rr{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--cell)}.rr div{flex:1}.rr small{display:block;color:var(--dim);font-size:14px}.rr button{flex:none;padding:0 14px;background:var(--cell);border-radius:4px;font-weight:600}
+#ts{position:fixed;z-index:20;top:max(8px,env(safe-area-inset-top,0px));left:8px;right:8px;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:520px;padding:12px 6px 12px 16px;background:#ffe14a;color:#111;border-radius:6px;box-shadow:0 6px 24px #0007}.toast div{flex:1}.toast b,.toast span{display:block}.toast span{font-size:15px}.toast button{padding:0 12px;font-weight:700}
 </style></head><body>
 <header><h1><i role="img" aria-label="Българското знаме"></i><span>BG <b>TV</b> Guide</span></h1>
 <div class="top" id="bar"><div class="views"><button id="vg" aria-pressed="true">Мрежа</button><button id="vn" aria-pressed="false">Сега</button></div>
 <button id="sb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Търсене</button></div>
 <div class="top" id="sr" hidden><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Търсене на предаване"><button id="sx">Затвори</button></div>
-<select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option></select>
-<div id="dr"><nav id="days" aria-label="Ден"></nav><button id="nowb">Към сега</button></div></header>
+<select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option><option value="rem">Моите напомняния</option></select>
+<div id="dr"><nav id="days" aria-label="Ден"></nav></div></header>
 <main id="m" tabindex="-1"><p class="empty">Програмата се зарежда…</p></main>
-<footer id="ft"></footer>
+<footer><span id="ft"></span><button id="nowb">Към сега</button></footer>
+<div id="ts"></div>
 <dialog id="d" aria-labelledby="dt"><div id="dh"><h2 id="dt"></h2><p id="ds"></p></div><div id="db"></div><button id="dx">Затвори</button></dialog>
 <script>{
 const $=i=>document.getElementById(i),TZ='Europe/Sofia',DAY=1440;
@@ -105,7 +112,7 @@ let C=[],day=0,view='grid',fav=[],upd=0,grp='all';
 try{fav=JSON.parse(localStorage.getItem('fav'))||[];grp=localStorage.getItem('grp')||'all'}catch{}
 $('g').value=grp;if($('g').selectedIndex<0)$('g').value=grp='all';
 const inG=c=>grp=='all'||(grp=='fav'?fav.includes(c.id):c.group==grp);
-const chans=()=>C.filter(inG).sort((a,b)=>fav.includes(b.id)-fav.includes(a.id));
+const chans=()=>C.filter(c=>grp=='rem'||inG(c)).sort((a,b)=>fav.includes(b.id)-fav.includes(a.id));
 const at=(c,t)=>c.programmes.findIndex(p=>p[0]<=t&&p[1]>t);
 const ref=(c,p)=>`data-c="${C.indexOf(c)}" data-p="${c.programmes.indexOf(p)}"`;
 const lab=c=>`<img class="lg" src="logos/${encodeURIComponent(c.id)}.png" alt=""><span>${esc(c.name)}</span>`;
@@ -118,7 +125,7 @@ function grid(){
     const ps=c.programmes.filter(p=>p[1]>s&&p[0]<e);
     return `<div class="r" style="--k:${c.k}"><div class="c"><button class="n" data-ch="${C.indexOf(c)}">${lab(c)}</button><button class="f" data-f="${esc(c.id)}" aria-pressed="${fav.includes(c.id)}" aria-label="Любим канал: ${esc(c.name)}">${fav.includes(c.id)?'★':'☆'}</button></div><div class="t">`+
     (ps.length?ps.map(p=>{const a=Math.max(p[0],s),b=Math.min(p[1],e);
-      return `<button class="p ${p[1]<=n?'past':p[0]<=n?'live':''} ${b-a>45&&(few||p[0]<=n&&p[1]>n)?'long':''}" ${ref(c,p)} title="${T(p[0])} ${esc(p[2])}" style="left:calc(${a-s}*var(--px));width:calc(${b-a}*var(--px))"><div><b>${esc(p[2])}</b><small>${T(p[0])}–${T(p[1])}</small></div></button>`}).join('')
+      return `<button class="p ${p[1]<=n?'past':p[0]<=n?'live':''} ${b-a>45&&(few||p[0]<=n&&p[1]>n)?'long':''}" ${ref(c,p)} title="${T(p[0])} ${esc(p[2])}" style="left:calc(${a-s}*var(--px));width:calc(${b-a}*var(--px))"><div><b>${remOf(c,p)?BELL:''}${esc(p[2])}</b><small>${T(p[0])}–${T(p[1])}</small></div></button>`}).join('')
       :'<div class="no">Няма публикувана програма за този ден</div>')+'</div></div>'}).join('')+'<div id="line" hidden></div></div>';
   line();
 }
@@ -132,6 +139,50 @@ function nowView(){
     (p?`<button class="x" ${ref(c,p)}><b>${esc(p[2])}</b><small>${T(p[0])}–${T(p[1])}, още ${Math.ceil(p[1]-n)} мин</small><span class="bar"><i style="width:${(n-p[0])/(p[1]-p[0])*100}%"></i></span></button>`:'<div class="x"><small>Няма данни за момента</small></div>')+
     (q?`<button class="x" ${ref(c,q)}><small>След това, ${T(q[0])}</small><b>${esc(q[2])}</b></button>`:'<div class="x"></div>')+'</div>'}).join('')+'</div>';
 }
+const notify=async(t,b,tag)=>{try{if(Notification.permission=='granted')(await navigator.serviceWorker.ready).showNotification(t,{body:b,tag,icon:'icons/192.png',badge:'icons/192.png',lang:'bg'})}catch{}};
+const askNotify=async()=>{try{if(Notification.permission=='default')await Notification.requestPermission();return Notification.permission}catch{return ''}};
+
+// ---- напомняния 15 минути преди начало ----
+const LEAD=15,BELL='<svg class="bell" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 0 0-2 2v.6A6.5 6.5 0 0 0 5.500 11v4.500L3.500 18v1h17v-1l-2-2.500V11A6.500 6.500 0 0 0 14 4.600V4a2 2 0 0 0-2-2zM9.500 20.500a2.500 2.500 0 0 0 5 0z"/></svg>';
+let rem=[],dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+try{rem=JSON.parse(localStorage.getItem('rem'))||[]}catch{}
+const keep=()=>{try{localStorage.setItem('rem',JSON.stringify(rem))}catch{}};
+const remOf=(c,p)=>rem.find(r=>r.c==c.id&&r.s==p[0]);
+// след нова програма: ако предаването е преместено до 2 часа, напомнянето го следва
+function sync(){
+  const n=now();rem=rem.filter(r=>r.e>n);
+  for(const r of rem){const c=C.find(c=>c.id==r.c);if(!c||c.programmes.some(p=>p[0]==r.s&&p[2]==r.t))continue;
+    const m=c.programmes.filter(p=>p[2]==r.t&&Math.abs(p[0]-r.s)<=120).sort((a,b)=>Math.abs(a[0]-r.s)-Math.abs(b[0]-r.s))[0];
+    if(m){r.s=m[0];r.e=m[1];if(r.s-LEAD>n)r.f=0}}
+  keep();
+}
+function toast(title,text,bad){
+  const t=document.createElement('div');t.className='toast'+(bad?' info':'');t.setAttribute('role','alert');
+  t.innerHTML=`${BELL}<div><b>${esc(title)}</b><span>${esc(text)}</span></div><button data-x="1">Затвори</button>`;
+  $('ts').append(t);if(bad)setTimeout(()=>t.remove(),6000);
+}
+function due(){
+  const n=now();let ch=0;
+  for(const r of rem)if(!r.f&&r.s-LEAD<=n){r.f=1;ch=1;if(r.e<=n)continue;
+    const c=C.find(c=>c.id==r.c),m=Math.ceil(r.s-n),txt=`${c?c.name:''}, ${T(r.s)}, ${m>0?`започва след ${m} мин`:'вече започна'}`;
+    toast(r.t,txt);notify(r.t,txt,r.c+r.s)}
+  if(ch)keep();
+}
+setInterval(due,1e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&C.length)due()});
+function ics(c,p){
+  const z=m=>new Date(m*6e4).toISOString().replace(/[-:]|\.\d+/g,''),q=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
+  const fold=l=>{let o='',k=0;for(const ch of l){const b=new TextEncoder().encode(ch).length;if(k+b>73){o+='\r\n ';k=1}o+=ch;k+=b}return o};
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BG TV Guide//BG','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${c.id}-${p[0]}@bg-tv-guide`,`DTSTAMP:${z(now())}`,`DTSTART:${z(p[0])}`,`DTEND:${z(p[1])}`,`SUMMARY:${q(p[2])} (${q(c.name)})`,...(p[3]?[`DESCRIPTION:${q(p[3])}`]:[]),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${q(p[2])}`,`TRIGGER:-PT${LEAD}M`,'END:VALARM','END:VEVENT','END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+}
+function remBtns(c,p){
+  const n=now();if(p[0]<=n)return '';const on=remOf(c,p),late=p[0]-LEAD<=n;
+  return `<div class="ra">${late&&!on?`<p>Започва след ${Math.ceil(p[0]-n)} мин.</p>`:`<button class="rb ${on?'on':''}" data-r="1" ${ref(c,p)}>${BELL}${on?'Махни напомнянето':`Напомни ми ${LEAD} мин преди`}</button>`}${dl&&!late?`<button class="rb cal" data-k="1" ${ref(c,p)}>Добави в календара</button>`:''}</div>`;
+}
+function remView(){
+  const l=rem.filter(r=>r.e>now()).sort((a,b)=>a.s-b.s);
+  $('m').innerHTML=`<div class="list"><h2>Моите напомняния</h2>`+(l.length?l.map(r=>{const c=C.find(c=>c.id==r.c);return `<div class="rr"><div><b>${esc(r.t)}</b><small>${esc(c?.name)}, ${fd.format(r.s*6e4)}, ${T(r.s)}</small></div><button data-m="${esc(r.c+'@'+r.s)}">Махни</button></div>`}).join(''):'<p>Още нямате напомняния. Натиснете предаване в програмата и изберете „Напомни ми 15 мин преди“.</p>')+'</div>';
+}
 function results(q){
   const n=now(),h=[];q=q.toLocaleLowerCase('bg');
   for(const c of C)for(const p of c.programmes)if(p[1]>n&&(p[2]+' '+p[3]).toLocaleLowerCase('bg').includes(q))h.push([c,p]);
@@ -141,12 +192,12 @@ function results(q){
 function draw(keep){
   const m=$('m'),x=m.scrollLeft,y=m.scrollTop,q=$('q').value.trim();
   $('vg').setAttribute('aria-pressed',view=='grid');$('vn').setAttribute('aria-pressed',view=='now');
-  $('dr').hidden=view!='grid'||!!q;
+  const gv=view=='grid'&&!q&&grp!='rem';$('dr').hidden=!gv;$('nowb').style.display=gv?'':'none';
   const last=Math.max(0,...C.map(c=>c.programmes.at(-1)?.[1]||0));let b='';
   for(let i=-1;i<8;i++){const s=dayStart(i);if(s<last&&C.some(c=>c.programmes.some(p=>p[1]>s&&p[0]<s+DAY)))b+=`<button data-d="${i}" aria-pressed="${i==day}">${i==0?'Днес':i==1?'Утре':i==-1?'Вчера':fs.format(s*6e4)}</button>`}
   const ds=$('days'),dx=ds.scrollLeft;ds.innerHTML=b;ds.scrollLeft=dx;
   const sel=ds.querySelector('[aria-pressed=true]');if(sel){const l=sel.offsetLeft-ds.offsetLeft,w=sel.offsetWidth;if(l<ds.scrollLeft)ds.scrollLeft=l;else if(l+w>ds.scrollLeft+ds.clientWidth)ds.scrollLeft=l+w-ds.clientWidth}
-  if(q)results(q);else if(!chans().length)m.innerHTML='<p class="empty">Още нямате любими канали. Изберете друга група и натиснете звездата до канала.</p>';else if(view=='now')nowView();else{grid();if(keep){m.scrollLeft=x||0;if(!x)jump()}else jump()}
+  if(q)results(q);else if(grp=='rem')remView();else if(!chans().length)m.innerHTML='<p class="empty">Още нямате любими канали. Изберете друга група и натиснете звездата до канала.</p>';else if(view=='now')nowView();else{grid();if(keep){m.scrollLeft=x||0;if(!x)jump()}else jump()}
   m.scrollTop=keep?y:0;
 }
 function show(k,title,sub,body){$('d').style.setProperty('--k',k);$('dt').textContent=title;$('ds').textContent=sub;$('db').innerHTML=body;$('d').showModal();$('d').scrollTop=0}
@@ -156,12 +207,19 @@ document.addEventListener('click',e=>{
   if(b.id=='dx')$('d').close();
   else if(b.id=='sb')find(true);
   else if(b.id=='sx'){find(false);draw()}
-  else if(b.id=='vg'||b.id=='vn'){view=b.id=='vg'?'grid':'now';$('q').value='';draw()}
+  else if(b.id=='vg'||b.id=='vn'){if(grp=='rem')$('g').value=grp='all';view=b.id=='vg'?'grid':'now';$('q').value='';draw()}
   else if(b.id=='nowb'){day=0;draw()}
   else if(z.d!=null){const y=$('m').scrollTop;day=+z.d;draw();$('m').scrollTop=y}
   else if(z.f){fav=fav.includes(z.f)?fav.filter(f=>f!=z.f):[...fav,z.f];try{localStorage.setItem('fav',JSON.stringify(fav))}catch{}draw(true)}
+  else if(z.x)b.closest('.toast').remove();
+  else if(z.m){rem=rem.filter(r=>r.c+'@'+r.s!=z.m);keep();draw(true)}
+  else if(z.k){const c=C[z.c],p=c.programmes[z.p];Promise.resolve(dl('bg-tv-guide.ics',ics(c,p))).catch(()=>{})}
+  else if(z.r){const c=C[z.c],p=c.programmes[z.p],on=remOf(c,p);
+    if(on)rem=rem.filter(r=>r!=on);else{rem.push({c:c.id,s:p[0],e:p[1],t:p[2],f:0});
+      askNotify().then(s=>{if(s=='denied')toast('Известията са изключени','Разрешете ги за BG TV Guide от настройките на телефона.',1)})}
+    keep();b.closest('.ra').outerHTML=remBtns(c,p);draw(true)}
   else if(z.p){const c=C[z.c],p=c.programmes[z.p];if($('d').open)$('d').close();
-    show(c.k,p[2],`${c.name}, ${fd.format(p[0]*6e4)}, ${T(p[0])}–${T(p[1])}`,`<p>${p[3]?esc(p[3]):'Няма описание за това предаване.'}</p><p>Времетраене: ${p[1]-p[0]} мин</p>`)}
+    show(c.k,p[2],`${c.name}, ${fd.format(p[0]*6e4)}, ${T(p[0])}–${T(p[1])}`,`<p>${p[3]?esc(p[3]):'Няма описание за това предаване.'}</p><p>Времетраене: ${p[1]-p[0]} мин</p>${remBtns(c,p)}`)}
   else if(z.ch){const c=C[z.ch],s=dayStart(view=='grid'?day:0),n=now(),ps=c.programmes.filter(p=>p[1]>s&&p[0]<s+DAY);
     show(c.k,c.name,fd.format(s*6e4),ps.map(p=>`<button class="hit ${p[1]<=n?'past':p[0]<=n?'live':''}" ${ref(c,p)}><b>${T(p[0])}</b> ${esc(p[2])}</button>`).join('')||'<p>Няма публикувана програма за този ден.</p>');
     $('db').querySelector('.live')?.scrollIntoView({block:'center'})}
@@ -169,12 +227,12 @@ document.addEventListener('click',e=>{
 const find=on=>{$('bar').hidden=on;$('sr').hidden=!on;if(on)$('q').focus();else $('q').value=''};
 $('q').addEventListener('input',()=>draw());
 $('q').addEventListener('keydown',e=>{if(e.key=='Escape'){find(false);draw()}else if(e.key=='Enter')$('q').blur()});
-$('g').addEventListener('change',()=>{grp=$('g').value;find(false);try{localStorage.setItem('grp',grp)}catch{}draw(true);$('m').scrollTop=0});
+$('g').addEventListener('change',()=>{grp=$('g').value;find(false);if(grp!='rem')try{localStorage.setItem('grp',grp)}catch{}draw(true);$('m').scrollTop=0});
 setInterval(()=>{if(C.length&&!$('d').open&&!$('q').value)draw(true)},6e4);
 let got=0;
 const load=()=>fetch('schedule.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   const first=!C.length;got=Date.now();if(!first&&j.updated==upd)return;
-  C=j.channels.map((c,i)=>({...c,k:K[i%K.length]}));upd=j.updated;
+  C=j.channels.map((c,i)=>({...c,k:K[i%K.length]}));upd=j.updated;sync();setTimeout(due,300);
   $('ft').textContent=`Обновено: ${new Intl.DateTimeFormat('bg-BG',{timeZone:TZ,day:'numeric',month:'long'}).format(upd*6e4)}, ${T(upd)}`;
   if(first)draw();else if(!$('d').open)draw(true);
 }).catch(()=>{if(!C.length)$('m').innerHTML='<p class="empty">Програмата не можа да се зареди. Проверете интернет връзката и отворете приложението отново.</p>'});

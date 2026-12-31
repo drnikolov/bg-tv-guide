@@ -132,7 +132,7 @@ def norm(s):
 
 
 def clean(s):
-    return re.sub(r"\s+", " ", html.unescape(s or "")).strip()
+    return re.sub(r"\s+", " ", html.unescape(s or "")).strip().lstrip("?\ufeff ")
 
 
 def xt(s):

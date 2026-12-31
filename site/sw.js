@@ -1,5 +1,5 @@
 // Програмата: първо от мрежата, при липса на интернет – последно запазената.
-const N='tv-2';
+const N='tv-3';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(N);
   await c.addAll(['./','schedule.json','manifest.webmanifest','icons/192.png']);
@@ -24,3 +24,6 @@ self.addEventListener('fetch',e=>{
     return Promise.race([net.then(x=>x.ok?x:old).catch(()=>old),new Promise(f=>setTimeout(()=>f(old),5000))]);
   })());
 });
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{
+  const w=(await clients.matchAll({type:'window',includeUncontrolled:true}))[0];return w?w.focus():clients.openWindow('./');
+})())});
