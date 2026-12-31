@@ -1,0 +1,46 @@
+name: Обновяване и публикуване
+on:
+  schedule:
+    - cron: "17 4 * * *"   # 06:17 зимно / 07:17 лятно българско време
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Сваляне на програмата
+        run: |
+          for i in 1 2 3; do
+            python3 update.py --out site/schedule.json && python3 check.py site/schedule.json && exit 0
+            sleep 60
+          done
+          exit 1
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: d
+        uses: actions/deploy-pages@v5
+      # GitHub спира графика след 60 дни без промени в хранилището
+      - name: Отбелязване на обновяването
+        if: github.event_name == 'schedule'
+        run: |
+          date -u +%Y-%m > last-update.txt
+          git add last-update.txt
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Месечно отбелязване на обновяването"
+          git pull --rebase && git push

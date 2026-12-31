@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<title>BG TV Guide</title>
+<meta name="description" content="Телевизионна програма на близо 100 канала в България, сред тях БНТ, bTV, NOVA, Diema, AXN, STAR Channel, National Geographic и Discovery, подредени в групи. Мрежа по часове с линия за текущия момент, избор на ден и група, търсене, любими канали и подробности за предаване. TV guide, EPG.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BG TV Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--dim:light-dark(#5a5a5a,#b0b0b0);--cell:light-dark(#efefef,#242424);--past:light-dark(#f8f8f8,#191919);--line:light-dark(#fff,#111);--live:light-dark(#ffe14a,#ffe14a);--red:#d9102f;--ch:224px;--row:76px;--px:4px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Sofia Sans",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+header{background:#111;color:#fff;padding:10px 16px 0}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font:800 32px/1 "Sofia Sans Condensed",sans-serif;margin:0;flex:none}
+#q{flex:1 1 170px;height:44px;border:0;border-radius:4px;background:#2e2e2e;color:#fff;padding:0 14px;font-size:16px}
+#q::placeholder{color:#bbb}
+#g{height:44px;border:0;border-radius:4px;background:#2e2e2e;color:#fff;padding:0 10px;font-size:16px;font-weight:600}
+.views{display:flex;flex:none}
+.views button{padding:0 14px;background:#2e2e2e;color:#fff;font-weight:600}
+.views button:first-child{border-radius:4px 0 0 4px}.views button:last-child{border-radius:0 4px 4px 0}
+.views [aria-pressed=true]{background:#fff;color:#111}
+#days{display:flex;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+#days button{flex:none;padding:0 14px;color:#ccc;font-weight:600;border-bottom:4px solid transparent}
+#days [aria-pressed=true]{color:#fff;border-color:var(--red)}
+#nowb{margin-left:auto;background:var(--red)!important;color:#fff!important;position:sticky;right:0}
+main{flex:1;overflow:auto;position:relative}
+.grid{position:relative;width:calc(var(--ch) + 1440*var(--px))}
+.axis{position:sticky;top:0;z-index:4;height:34px;background:var(--bg)}
+.axis span{position:absolute;top:6px;padding-left:6px;font-weight:700;border-left:2px solid var(--ink);line-height:20px}
+.axis i{position:sticky;left:0;display:block;width:var(--ch);height:34px;background:var(--bg);z-index:2}
+.r{display:flex;height:var(--row);position:relative}
+.c{position:sticky;left:0;z-index:3;width:var(--ch);flex:none;display:flex;align-items:center;border-bottom:2px solid var(--line);background:var(--k);color:#111}
+.c .n{flex:1;height:100%;text-align:left;padding:0 0 0 12px;font:800 21px/1.05 "Sofia Sans Condensed",sans-serif;color:#111}
+.lg{display:block;width:62px;height:36px;object-fit:contain;border-radius:3px;flex:none}
+.c .n,.nw .n{display:flex;align-items:center;gap:10px;overflow:hidden;font-size:18px;line-height:1.1}
+.n span{flex:0 1 auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
+.f{width:44px;height:100%;font-size:22px;color:#111}
+.t{position:relative;flex:1}
+.p{position:absolute;top:0;bottom:2px;text-align:left;padding:8px 10px;background:var(--cell);border-right:2px solid var(--line);overflow:clip;line-height:1.2}
+.p b,.p small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p b{font-weight:600}.p small{font-size:14px;color:var(--dim);margin-top:3px}
+.p.long div{position:sticky;left:calc(var(--ch) + 10px);width:fit-content;max-width:100%}
+.past{background:var(--past);color:var(--dim)}
+.live{background:var(--live);color:#111}.live small{color:#333}
+.no{padding:26px 16px;color:var(--dim);position:sticky;left:var(--ch);width:fit-content}
+#line{position:absolute;top:28px;bottom:0;width:3px;background:var(--red);z-index:2;pointer-events:none}
+.list{max-width:1240px;margin:auto;padding:0 16px 32px}
+.nw{display:grid;grid-template-columns:224px minmax(0,1.4fr) minmax(0,1fr);border-bottom:2px solid var(--cell)}
+.nw .n{background:var(--k);color:#111;text-align:left;padding:12px;font:800 21px/1.05 "Sofia Sans Condensed",sans-serif}
+.nw .x,.hit{text-align:left;padding:12px 14px;display:block;width:100%}
+.nw .x b{font-size:19px;line-height:1.2;display:block}.x small,.hit small{color:var(--dim);font-size:14px;display:block}
+.nw .x+.x b{font-size:16px;font-weight:600}
+.bar{display:block;height:6px;background:var(--cell);margin-top:8px}.bar i{display:block;height:100%;background:var(--red)}
+.hit{border-bottom:2px solid var(--cell)}
+h2{font:800 32px/1.05 "Sofia Sans Condensed",sans-serif;margin:22px 0 10px}
+.empty{max-width:60ch;margin:12vh auto;padding:0 16px}
+footer{padding:6px 16px;font-size:13px;color:var(--dim);border-top:2px solid var(--cell)}
+dialog{border:0;padding:0;width:min(520px,calc(100vw - 32px));max-height:80vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+#dh{background:var(--k);color:#111;padding:18px 20px}#dh h2{margin:0}#dh p{margin:6px 0 0;font-weight:600}
+#db{padding:16px 20px}#db p{margin:0 0 12px}
+#dx{background:var(--ink);color:var(--bg);padding:0 22px;font-weight:700;margin:0 20px 20px;border-radius:4px}
+@media(max-width:640px){:root{--ch:124px;--row:80px;--px:3.4px}.c .n,.nw .n{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;font-size:14px;line-height:1.1}.lg{width:52px;height:30px}.c .n{padding-left:8px}.c .n span{-webkit-line-clamp:2}.f{width:32px;font-size:18px}h1{font-size:28px}
+.nw{grid-template-columns:104px minmax(0,1fr)}.nw .n{grid-row:span 2;padding:10px 8px}.nw .x+.x{padding-top:0}#q{order:3;flex:1 1 130px}#g{order:4;flex:0 1 160px}.views{margin-left:auto}}
+header{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+footer{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+</style></head><body>
+<header><div class="top"><h1>BG TV Guide</h1><input id="q" type="search" placeholder="Търси предаване" aria-label="Търси предаване">
+<select id="g" aria-label="Група канали"><option value="all">Всички канали</option><option value="main">Основни</option><option value="news">Новини</option><option value="film">Филми и сериали</option><option value="sport">Спорт</option><option value="doc">Документални</option><option value="kids">Детски</option><option value="other">Други</option><option value="fav">Любими</option></select>
+<div class="views"><button id="vg" aria-pressed="true">Мрежа</button><button id="vn" aria-pressed="false">Сега</button></div></div>
+<nav id="days" aria-label="Ден"></nav></header>
+<main id="m" tabindex="-1"><p class="empty">Програмата се зарежда…</p></main>
+<footer id="ft"></footer>
+<dialog id="d" aria-labelledby="dt"><div id="dh"><h2 id="dt"></h2><p id="ds"></p></div><div id="db"></div><button id="dx">Затвори</button></dialog>
+<script>{
+const $=i=>document.getElementById(i),TZ='Europe/Sofia',DAY=1440,START=5;
+const K=['#f4f4f4','#ffab5e','#58d6e6','#6fdc7c','#f58be0','#ff7d6b','#8db4ff','#ffab5e','#58d6e6'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const now=()=>Date.now()/6e4;
+const ft=new Intl.DateTimeFormat('bg-BG',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const fd=new Intl.DateTimeFormat('bg-BG',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'});
+const fs=new Intl.DateTimeFormat('bg-BG',{timeZone:TZ,weekday:'short',day:'numeric',month:'numeric'});
+const parts=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+const wall=m=>{const o={};for(const x of parts.formatToParts(m*6e4))o[x.type]=+x.value;return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute)/6e4};
+const toEpoch=w=>{let e=w-(wall(w)-w);return w-(wall(e)-e)};
+const T=m=>ft.format(m*6e4);
+// ТВ денят тече от 05:00 до 05:00 софийско време
+const dayStart=n=>toEpoch(Math.floor((wall(now())-START*60)/DAY)*DAY+n*DAY+START*60);
+let C=[],day=0,view='grid',fav=[],upd=0,grp='all';
+try{fav=JSON.parse(localStorage.getItem('fav'))||[];grp=localStorage.getItem('grp')||'all'}catch{}
+$('g').value=grp;if($('g').selectedIndex<0)$('g').value=grp='all';
+const inG=c=>grp=='all'||(grp=='fav'?fav.includes(c.id):c.group==grp);
+const chans=()=>C.filter(inG).sort((a,b)=>fav.includes(b.id)-fav.includes(a.id));
+const at=(c,t)=>c.programmes.findIndex(p=>p[0]<=t&&p[1]>t);
+const ref=(c,p)=>`data-c="${C.indexOf(c)}" data-p="${c.programmes.indexOf(p)}"`;
+const lab=c=>`<img class="lg" src="logos/${encodeURIComponent(c.id)}.png" alt=""><span>${esc(c.name)}</span>`;
+const px=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--px'));
+
+function grid(){
+  const s=dayStart(day),e=dayStart(day+1),n=now(),few=chans().length<=10;
+  let ax='';for(let i=0;i<48;i++)ax+=`<span style="left:calc(var(--ch) + ${i*30}*var(--px))">${T(s+i*30)}</span>`;
+  $('m').innerHTML=`<div class="grid"><div class="axis"><i></i>${ax}</div>`+chans().map(c=>{
+    const ps=c.programmes.filter(p=>p[1]>s&&p[0]<e);
+    return `<div class="r" style="--k:${c.k}"><div class="c"><button class="n" data-ch="${C.indexOf(c)}">${lab(c)}</button><button class="f" data-f="${esc(c.id)}" aria-pressed="${fav.includes(c.id)}" aria-label="Любим канал: ${esc(c.name)}">${fav.includes(c.id)?'★':'☆'}</button></div><div class="t">`+
+    (ps.length?ps.map(p=>{const a=Math.max(p[0],s),b=Math.min(p[1],e);
+      return `<button class="p ${p[1]<=n?'past':p[0]<=n?'live':''} ${b-a>45&&(few||p[0]<=n&&p[1]>n)?'long':''}" ${ref(c,p)} title="${T(p[0])} ${esc(p[2])}" style="left:calc(${a-s}*var(--px));width:calc(${b-a}*var(--px))"><div><b>${esc(p[2])}</b><small>${T(p[0])}–${T(p[1])}</small></div></button>`}).join('')
+      :'<div class="no">Няма публикувана програма за този ден</div>')+'</div></div>'}).join('')+'<div id="line" hidden></div></div>';
+  line();
+}
+function line(){const l=$('line');if(!l)return;const x=now()-dayStart(day);l.hidden=x<0||x>DAY;l.style.left=`calc(var(--ch) + ${x}*var(--px))`}
+function jump(){const x=now()-dayStart(day);$('m').scrollLeft=x>=0&&x<=DAY?Math.max(0,(x-25)*px()):(20-START)*60*px()-20}
+function nowView(){
+  const n=now();
+  $('m').innerHTML='<div class="list">'+chans().map(c=>{
+    const i=at(c,n),p=c.programmes[i],q=i>=0?c.programmes[i+1]:c.programmes.find(p=>p[0]>n);
+    return `<div class="nw" style="--k:${c.k}"><button class="n" data-ch="${C.indexOf(c)}">${lab(c)}</button>`+
+    (p?`<button class="x" ${ref(c,p)}><b>${esc(p[2])}</b><small>${T(p[0])}–${T(p[1])}, още ${Math.ceil(p[1]-n)} мин</small><span class="bar"><i style="width:${(n-p[0])/(p[1]-p[0])*100}%"></i></span></button>`:'<div class="x"><small>Няма данни за момента</small></div>')+
+    (q?`<button class="x" ${ref(c,q)}><small>След това, ${T(q[0])}</small><b>${esc(q[2])}</b></button>`:'<div class="x"></div>')+'</div>'}).join('')+'</div>';
+}
+function results(q){
+  const n=now(),h=[];q=q.toLocaleLowerCase('bg');
+  for(const c of C)for(const p of c.programmes)if(p[1]>n&&(p[2]+' '+p[3]).toLocaleLowerCase('bg').includes(q))h.push([c,p]);
+  h.sort((a,b)=>a[1][0]-b[1][0]);
+  $('m').innerHTML=`<div class="list"><h2>${h.length?'Предстои':'Няма намерени предавания'}</h2>`+h.slice(0,150).map(([c,p])=>`<button class="hit" ${ref(c,p)}><b>${esc(p[2])}</b><small>${esc(c.name)}, ${fd.format(p[0]*6e4)}, ${T(p[0])}</small></button>`).join('')+(h.length>150?'<p>Показани са първите 150. Уточнете търсенето.</p>':'')+'</div>';
+}
+function draw(keep){
+  const m=$('m'),x=m.scrollLeft,y=m.scrollTop,q=$('q').value.trim();
+  $('vg').setAttribute('aria-pressed',view=='grid');$('vn').setAttribute('aria-pressed',view=='now');
+  $('days').hidden=view!='grid'||!!q;$('days').style.display=$('days').hidden?'none':'';
+  const last=Math.max(0,...C.map(c=>c.programmes.at(-1)?.[1]||0));let b='';
+  for(let i=-1;i<8;i++){const s=dayStart(i);if(s<last&&C.some(c=>c.programmes.some(p=>p[1]>s&&p[0]<s+DAY)))b+=`<button data-d="${i}" aria-pressed="${i==day}">${i==0?'Днес':i==1?'Утре':i==-1?'Вчера':fs.format(s*6e4)}</button>`}
+  $('days').innerHTML=b+'<button id="nowb">Към сега</button>';
+  if(q)results(q);else if(!chans().length)m.innerHTML='<p class="empty">Още нямате любими канали. Изберете друга група и натиснете звездата до канала.</p>';else if(view=='now')nowView();else{grid();if(keep){m.scrollLeft=x||0;if(!x)jump()}else jump()}
+  m.scrollTop=keep?y:0;
+}
+function show(k,title,sub,body){$('d').style.setProperty('--k',k);$('dt').textContent=title;$('ds').textContent=sub;$('db').innerHTML=body;$('d').showModal();$('d').scrollTop=0}
+document.addEventListener('error',e=>{if(e.target.className=='lg')e.target.remove()},true);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(e.target==$('d'))return $('d').close();if(!b)return;const z=b.dataset;
+  if(b.id=='dx')$('d').close();
+  else if(b.id=='vg'||b.id=='vn'){view=b.id=='vg'?'grid':'now';$('q').value='';draw()}
+  else if(b.id=='nowb'){day=0;draw()}
+  else if(z.d!=null){day=+z.d;draw()}
+  else if(z.f){fav=fav.includes(z.f)?fav.filter(f=>f!=z.f):[...fav,z.f];try{localStorage.setItem('fav',JSON.stringify(fav))}catch{}draw(true)}
+  else if(z.p){const c=C[z.c],p=c.programmes[z.p];if($('d').open)$('d').close();
+    show(c.k,p[2],`${c.name}, ${fd.format(p[0]*6e4)}, ${T(p[0])}–${T(p[1])}`,`<p>${p[3]?esc(p[3]):'Няма описание за това предаване.'}</p><p>Времетраене: ${p[1]-p[0]} мин</p>`)}
+  else if(z.ch){const c=C[z.ch],s=dayStart(view=='grid'?day:0),n=now(),ps=c.programmes.filter(p=>p[1]>s&&p[0]<s+DAY);
+    show(c.k,c.name,fd.format(s*6e4),ps.map(p=>`<button class="hit ${p[1]<=n?'past':p[0]<=n?'live':''}" ${ref(c,p)}><b>${T(p[0])}</b> ${esc(p[2])}</button>`).join('')||'<p>Няма публикувана програма за този ден.</p>');
+    $('db').querySelector('.live')?.scrollIntoView({block:'center'})}
+});
+$('q').addEventListener('input',()=>draw());
+$('g').addEventListener('change',()=>{grp=$('g').value;$('q').value='';try{localStorage.setItem('grp',grp)}catch{}draw(true);$('m').scrollTop=0});
+setInterval(()=>{if(C.length&&!$('d').open&&!$('q').value)draw(true)},6e4);
+let got=0;
+const load=()=>fetch('schedule.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  const first=!C.length;got=Date.now();if(!first&&j.updated==upd)return;
+  C=j.channels.map((c,i)=>({...c,k:K[i%K.length]}));upd=j.updated;
+  const src=[...new Set(C.flatMap(c=>c.source))].join(', ');
+  $('ft').textContent=`Обновено ${fd.format(upd*6e4)}, ${T(upd)}. Източник: ${src}. Часовете са българско време.`;
+  if(first)draw();else if(!$('d').open)draw(true);
+}).catch(()=>{if(!C.length)$('m').innerHTML='<p class="empty">Програмата не можа да се зареди. Проверете интернет връзката и отворете приложението отново.</p>'});
+load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-got>18e5)load();if(C.length&&!$('d').open&&!$('q').value)draw(true)}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
